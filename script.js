@@ -9,6 +9,95 @@ const propertyContactForm = document.querySelector("[data-property-contact]");
 
 document.documentElement.classList.add("js-enabled");
 
+// Give the policy text word boundaries in browsers without Japanese phrase wrapping.
+const preparePolicyWrapping = () => {
+  const policy = document.querySelector(".policy-content");
+  if (!policy || CSS.supports("word-break", "auto-phrase") || typeof Intl.Segmenter !== "function") {
+    return;
+  }
+
+  const segmenter = new Intl.Segmenter("ja", { granularity: "word" });
+  const particles = /^(?:[はがをにへでともやのし]|から|まで|より|など|について|により|する|すると|して|した|され|ます|です|ない|いただく|いただき|ください|作り)$/u;
+  const joinsNext = /^(?:[おご]|および|または|ならびに)$/u;
+  const sameWriting = /[\p{Script=Han}々\d][\p{Script=Han}々\d]|[\p{Script=Katakana}ー][\p{Script=Katakana}ー]|[\p{Script=Hiragana}][\p{Script=Hiragana}]/u;
+  const numberBoundary = /\d[.,:-]|[.,:-]\d/u;
+  const startsPhrase = /^(?:[おご]|もの$)/u;
+  const canWrapBetween = (previous, next) => {
+    const boundary = previous.match(/.$/u)?.[0] + next.match(/^./u)?.[0];
+    return !/\s$/.test(previous) && !/^\s/.test(next) &&
+      !/[\p{Ps}\p{Pi}]$/u.test(previous) &&
+      !/^[\p{Pe}\p{Pf}、。・：；！？…％]/u.test(next) &&
+      !joinsNext.test(previous) &&
+      !numberBoundary.test(boundary) &&
+      (!sameWriting.test(boundary) || startsPhrase.test(next)) &&
+      !(particles.test(next) && /[\p{Letter}\p{Number}\p{Pe}\p{Pf}]$/u.test(previous));
+  };
+
+  const blocks = [...policy.querySelectorAll("h2, p")];
+  const introduction = policy.closest("main")?.querySelector(".subpage-hero__lead");
+  if (introduction) {
+    blocks.push(introduction);
+  }
+  const wrapBlock = (block) => {
+    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.data.trim()) {
+        nodes.push(node);
+      }
+    }
+
+    for (const node of nodes) {
+      const words = Array.from(segmenter.segment(node.data));
+      const fragment = document.createDocumentFragment();
+      let start = 0;
+      for (let i = 1; i < words.length; i += 1) {
+        const word = words[i];
+        if (canWrapBetween(words[i - 1].segment, word.segment)) {
+          fragment.append(node.data.slice(start, word.index));
+          const breakPoint = document.createElement("wbr");
+          breakPoint.className = "policy-wrap-point";
+          fragment.append(breakPoint);
+          start = word.index;
+        }
+      }
+      if (start > 0) {
+        fragment.append(node.data.slice(start));
+        node.replaceWith(fragment);
+      }
+    }
+    block.classList.add("policy-word-wrap");
+  };
+
+  const phone = window.matchMedia("(max-width: 767.98px)");
+  let wrapped = false;
+  const updateWrapping = () => {
+    if (phone.matches === wrapped) {
+      return;
+    }
+
+    wrapped = phone.matches;
+    if (wrapped) {
+      blocks.forEach(wrapBlock);
+      return;
+    }
+
+    blocks.forEach((block) => {
+      block.querySelectorAll(".policy-wrap-point").forEach((point) => point.remove());
+      block.normalize();
+      block.classList.remove("policy-word-wrap");
+    });
+  };
+
+  phone.addEventListener("change", updateWrapping);
+  if (phone.matches) {
+    updateWrapping();
+  }
+};
+
+preparePolicyWrapping();
+
 // Fade-up helper used by IntersectionObserver and fallback checks.
 const showElement = (element) => {
   element.classList.add("is-visible");

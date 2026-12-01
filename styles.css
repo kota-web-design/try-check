@@ -1493,6 +1493,14 @@ br.sp-br {
 
 /* PCとタブレット共通。見出しは写真の中央の仕切りより左に置く。 */
 @media (min-width: 768px) {
+  .policy-wrap-point {
+    display: none;
+  }
+
+  .keep-phrase--sp {
+    display: inline;
+  }
+
   .hero {
     min-height: 0;
     margin-top: calc(var(--header-height) + var(--mobile-phone-height, 0px));
@@ -2462,6 +2470,10 @@ br.sp-br {
   .policy-content {
     padding: 22px 18px 26px;
     font-size: 1rem;
+  }
+
+  .policy-word-wrap {
+    word-break: keep-all;
   }
 
   .policy-content p {
