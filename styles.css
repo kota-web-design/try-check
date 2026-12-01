@@ -2095,7 +2095,6 @@ br.sp-br {
   }
 
   /* 画面幅別のクラスを付けた改行は、専用ルールに従う。 */
-  .section-heading__text br:not(:where(.pc-br, .tb-br, .sp-br)),
   .lemon__text br:not(:where(.pc-br, .tb-br, .sp-br)) {
     display: none;
   }
@@ -2629,6 +2628,11 @@ br.sp-br {
 
   /* 幅360px以下の調整 */
   @media (max-width: 360px) {
+    /* 買取査定の説明は、幅320pxでも文字サイズを保って3行に収める。 */
+    .service-card__text--appraisal {
+      margin-inline: -6px;
+    }
+
     .keep-phrase--wide-sp {
       display: inline;
     }
