@@ -2480,6 +2480,14 @@ br.sp-br {
     line-height: 2;
   }
 
+  .policy-flow {
+    hanging-punctuation: allow-end;
+  }
+
+  .policy-flow--wrap {
+    text-wrap: wrap;
+  }
+
   /* 規約名と直前の語句を、スマートフォンでも続けて読めるようにする。 */
   .lemon-terms__reference {
     font-feature-settings: "palt";
@@ -2620,8 +2628,12 @@ br.sp-br {
     }
   }
 
-  /* 幅360px以下のFV */
+  /* 幅360px以下の調整 */
   @media (max-width: 360px) {
+    .keep-phrase--wide-sp {
+      display: inline;
+    }
+
     .hero .hero__inner {
       padding-top: calc(76px - var(--mobile-phone-height));
     }
