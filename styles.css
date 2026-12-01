@@ -2168,6 +2168,12 @@ br.sp-br {
     line-height: 1.8;
   }
 
+  /* 長い行にはカード内の左右の余白も使う。 */
+  .service-card__text--lodging {
+    inline-size: max(100%, min(19.125em, calc(100% + 26px)));
+    justify-self: center;
+  }
+
   .property-contact {
     margin-top: 30px;
     padding: 28px 18px 26px;
@@ -2628,6 +2634,10 @@ br.sp-br {
 
   /* 幅360px以下の調整 */
   @media (max-width: 360px) {
+    .service-card__text--lodging {
+      font-feature-settings: "palt";
+    }
+
     /* 買取査定の説明は、幅320pxでも文字サイズを保って3行に収める。 */
     .service-card__text--appraisal {
       margin-inline: -6px;
@@ -2647,6 +2657,12 @@ br.sp-br {
 
     .hero__lead br:not(:where(.pc-br, .tb-br, .sp-br)) {
       display: none;
+    }
+  }
+
+  @media (max-width: 336px) {
+    .service-card__text--lodging {
+      font-size: 0.9375rem;
     }
   }
 }
