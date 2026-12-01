@@ -1,0 +1,2625 @@
+/* =========================================================
+   Design Tokens
+   Site-wide colors, typography, spacing, and shadows.
+   ========================================================= */
+:root {
+  --color-navy: #182080;
+  --color-blue: #0f63c8;
+  --color-brand-blue: #0890f8;
+  --color-sky: #e8f6ff;
+  --color-text: #1e2430;
+  --color-muted: #687386;
+  --color-line: #d6e7f7;
+  --color-bg: #f7f7f5;
+  --color-cream: #fffdf8;
+  --color-gold-light: #f5e4b5;
+  --color-navy-rgb: 24, 32, 128;
+  --color-blue-rgb: 15, 99, 200;
+  --color-brand-blue-rgb: 8, 144, 248;
+  --shadow-card: 0 18px 42px rgba(var(--color-navy-rgb), 0.08);
+  --shadow-soft: 0 10px 28px rgba(var(--color-navy-rgb), 0.07);
+  --font-serif: "Noto Serif JP", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", serif;
+  --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  --max-width: 1080px;
+  --section-space: clamp(88px, 12vw, 150px);
+  --header-height: 86px;
+}
+
+/* =========================================================
+   Base
+   Browser reset, common focus states, and accessibility helpers.
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 24px);
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  background: #fff;
+  font-family: var(--font-sans);
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/* 文章は文節で折り返し、行末の短い残りを抑える。 */
+main,
+.site-footer {
+  overflow-wrap: anywhere;
+  word-break: auto-phrase;
+}
+
+main p,
+.company-table td,
+.company-list li {
+  text-wrap: balance;
+  text-wrap: pretty;
+}
+
+main :is(h1, h2, h3),
+.hero__lead,
+.section-heading__text,
+.subpage-hero__lead,
+.site-footer__copy {
+  text-wrap: balance;
+}
+
+/* 番地や番号など、短い語句はひとかたまりとして扱う。 */
+.keep-phrase {
+  display: inline-block;
+  max-inline-size: 100%;
+}
+
+img,
+svg {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(245, 228, 181, 0.95);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1000;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--color-navy);
+  color: #fff;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-12px);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.skip-link:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.section-inner {
+  width: min(calc(100% - 48px), var(--max-width));
+  margin-inline: auto;
+}
+
+.section-pad {
+  padding-block: var(--section-space);
+}
+
+.sp-only {
+  display: none;
+}
+
+/* 画面幅別の改行。<br> に pc-br・tb-br・sp-br のいずれかを指定する。 */
+br.pc-br,
+br.tb-br,
+br.sp-br {
+  display: none;
+}
+
+/* =========================================================
+   Header
+   Logo, desktop navigation, phone CTA, and mobile menu.
+   ========================================================= */
+.site-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 100;
+  background: var(--color-brand-blue);
+  color: #fff;
+  box-shadow: 0 3px 18px rgba(var(--color-navy-rgb), 0.12);
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 12px 30px rgba(var(--color-navy-rgb), 0.2);
+}
+
+.site-header__inner {
+  display: grid;
+  width: min(calc(100% - 64px), 1180px);
+  min-height: var(--header-height);
+  margin-inline: auto;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(22px, 4vw, 54px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand__logo {
+  width: min(348px, 34vw);
+  height: auto;
+  object-fit: contain;
+}
+
+.site-nav {
+  justify-self: center;
+}
+
+.site-nav__list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-items: center;
+  gap: clamp(24px, 4vw, 46px);
+}
+
+.site-nav__link {
+  position: relative;
+  display: inline-flex;
+  min-height: 46px;
+  color: #fff;
+  font-size: 0.96rem;
+  font-weight: 700;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.site-nav__link::after {
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  left: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: #fff;
+  content: "";
+  opacity: 0;
+  transform: translateY(4px) scaleX(0.74);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.site-nav__link:hover::after,
+.site-nav__link[aria-current="page"]::after {
+  opacity: 0.75;
+  transform: translateY(0) scaleX(1);
+}
+
+.header-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-contact:hover {
+  transform: translateY(-1px);
+}
+
+.phone-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-navy);
+  color: #fff;
+  place-items: center;
+  box-shadow: 0 10px 20px rgba(var(--color-navy-rgb), 0.24);
+}
+
+.phone-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.phone-icon--small {
+  width: 36px;
+  height: 36px;
+}
+
+.phone-icon--small svg {
+  width: 20px;
+  height: 20px;
+}
+
+.header-contact__body {
+  display: grid;
+  line-height: 1.25;
+}
+
+.header-contact__label {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.header-contact__number {
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.menu-toggle,
+.mobile-phone-bar,
+.mobile-menu {
+  display: none;
+}
+
+/* =========================================================
+   Hero
+   Main visual area with Fukuoka and Itoshima background.
+   ========================================================= */
+.site-main {
+  overflow: clip;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  min-height: 96vh;
+  min-height: 96svh;
+  background-image: url("./assets/FV-pc-final.webp");
+  background-position: center center;
+  background-size: cover;
+  color: #fff;
+  align-items: start;
+  justify-items: stretch;
+}
+
+.hero__slides,
+.hero__controls {
+  display: none;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 24, 65, 0.45) 0%,
+      rgba(4, 24, 65, 0.28) 34%,
+      rgba(4, 24, 65, 0.05) 70%
+    );
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  width: min(calc(100% - 72px), 1160px);
+  margin-inline: auto;
+  padding-top: calc(var(--header-height) + 54px);
+  padding-bottom: 90px;
+}
+
+.hero__title {
+  max-width: 980px;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 4.2vw, 4.15rem);
+  font-weight: 700;
+  line-height: 1.36;
+  text-shadow: 0 5px 18px rgba(4, 19, 48, 0.7);
+}
+
+.hero__lead {
+  max-width: 600px;
+  margin: 28px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.6vw, 1.28rem);
+  font-weight: 700;
+  line-height: 2;
+  text-shadow: 0 4px 14px rgba(4, 19, 48, 0.7);
+}
+
+/* =========================================================
+   Section Heading
+   Shared heading style used by top sections.
+   ========================================================= */
+.section-heading {
+  max-width: 780px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-heading__title {
+  margin: 0;
+  color: var(--color-navy);
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.section-heading__text {
+  margin: 18px 0 0;
+  color: #394455;
+  font-size: 1rem;
+  line-height: 2;
+}
+
+/* =========================================================
+   Service Section
+   Six service cards and the property inquiry form.
+   ========================================================= */
+.service {
+  position: relative;
+  background: linear-gradient(180deg, #fff 0%, var(--color-bg) 18%, #fff 100%);
+}
+
+.service__inner {
+  position: relative;
+  width: min(calc(100% - 48px), 1240px);
+}
+
+.service__decorations {
+  --owl-visible-height: clamp(76px, 6vw, 92px);
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.service__owl {
+  position: absolute;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.9;
+  filter: drop-shadow(0 12px 18px rgba(15, 35, 72, 0.13));
+  pointer-events: none;
+}
+
+.service__owl--document {
+  /* Match owl head-to-foot height, excluding props and transparent margins. */
+  top: calc(76px - var(--owl-visible-height) * 24 / 222);
+  left: clamp(0px, 2.2vw, 34px);
+  width: auto;
+  height: calc(var(--owl-visible-height) * 256 / 222);
+}
+
+.service__owl--search {
+  top: calc(76px - var(--owl-visible-height) * 8 / 245);
+  right: clamp(4px, 2.6vw, 42px);
+  width: auto;
+  height: calc(var(--owl-visible-height) * 256 / 245);
+}
+
+.service__grid {
+  display: grid;
+  margin-top: 54px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.service-card {
+  display: grid;
+  min-height: 308px;
+  padding: 34px 24px 30px;
+  border: 1px solid rgba(var(--color-brand-blue-rgb), 0.28);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  align-content: start;
+  transition:
+    transform 260ms ease,
+    box-shadow 260ms ease,
+    border-color 260ms ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(var(--color-brand-blue-rgb), 0.48);
+  box-shadow: 0 26px 52px rgba(var(--color-navy-rgb), 0.14);
+}
+
+.service-card__icon {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #e6f3ff;
+  color: var(--color-navy);
+  place-items: center;
+}
+
+.service-card__icon-img {
+  display: block;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.service-card__title {
+  margin: 0;
+  color: var(--color-navy);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.service-card__lead {
+  margin: 10px 0 0;
+  color: var(--color-blue);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+.service-card__text {
+  margin: 12px 0 0;
+  color: #3f4956;
+  font-size: 1rem;
+  line-height: 1.82;
+  text-wrap: balance;
+}
+
+/* Property inquiry form */
+.property-contact {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+  margin: 54px auto 0;
+  padding: clamp(28px, 4vw, 44px);
+  border: 1px solid rgba(var(--color-brand-blue-rgb), 0.22);
+  border-radius: 16px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(237, 248, 255, 0.96)),
+    radial-gradient(circle at 100% 0%, rgba(var(--color-navy-rgb), 0.08), transparent 35%);
+  box-shadow: var(--shadow-soft);
+}
+
+.property-contact::before,
+.property-contact::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, var(--color-brand-blue), var(--color-navy));
+  content: "";
+}
+
+.property-contact::before {
+  left: 0;
+  border-radius: 16px 0 0 16px;
+}
+
+.property-contact::after {
+  right: 0;
+  border-radius: 0 16px 16px 0;
+}
+
+.property-contact__intro {
+  max-width: 700px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.property-contact__title {
+  margin: 0;
+  color: var(--color-navy);
+  font-family: var(--font-serif);
+  font-size: clamp(1.34rem, 2.8vw, 1.86rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.property-contact__title span,
+.lemon-contact__title span {
+  display: inline-block;
+}
+
+.property-contact__text {
+  max-width: 760px;
+  margin: 10px auto 0;
+  color: #3f4956;
+  font-size: 1rem;
+  line-height: 1.9;
+  text-wrap: balance;
+}
+
+.property-contact__text span,
+.lemon-contact__text span {
+  display: block;
+}
+
+.property-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.property-form__field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  text-align: left;
+}
+
+.property-form__field--wide {
+  grid-column: 1 / -1;
+}
+
+.property-form__label {
+  color: var(--color-navy);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.property-form__label em {
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+    background: rgba(var(--color-brand-blue-rgb), 0.1);
+  color: var(--color-blue);
+  font-size: 0.76rem;
+  font-style: normal;
+}
+
+.property-form input,
+.property-form select,
+.property-form textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 15px;
+  border: 1px solid rgba(var(--color-blue-rgb), 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--color-text);
+  line-height: 1.5;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+
+.property-form textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.property-form input::placeholder,
+.property-form textarea::placeholder {
+  color: #9aa6b8;
+}
+
+.property-form input:focus,
+.property-form select:focus,
+.property-form textarea:focus {
+  border-color: rgba(var(--color-brand-blue-rgb), 0.68);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(var(--color-brand-blue-rgb), 0.11);
+  outline: none;
+}
+
+.property-form__footer {
+  display: flex;
+  margin-top: 26px;
+  padding: 16px 16px 16px 18px;
+  border: 1px solid rgba(var(--color-blue-rgb), 0.13);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.property-form__notes {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.property-form__note,
+.property-form__caution,
+.property-form__status {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.property-form__note,
+.property-form__caution {
+  position: relative;
+  padding-left: 18px;
+}
+
+.property-form__note::before {
+  position: absolute;
+  top: 0.57em;
+  left: 2px;
+  width: 6px;
+  height: 10px;
+  border-right: 2px solid var(--color-blue);
+  border-bottom: 2px solid var(--color-blue);
+  content: "";
+  transform: rotate(45deg);
+}
+
+.property-form__caution {
+  color: #8a6541;
+  font-size: 0.82rem;
+}
+
+.property-form__caution::before {
+  position: absolute;
+  top: 0.72em;
+  left: 1px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c39758;
+  content: "";
+}
+
+.property-form__submit {
+  display: inline-flex;
+  flex: 0 0 auto;
+  min-width: 236px;
+  min-height: 58px;
+  padding: 14px 24px 14px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--color-brand-blue) 0%, var(--color-blue) 48%, var(--color-navy) 100%);
+  box-shadow: 0 16px 32px rgba(var(--color-navy-rgb), 0.24);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  cursor: pointer;
+  transition:
+    transform 240ms ease,
+    box-shadow 240ms ease,
+    filter 240ms ease;
+}
+
+.property-form__submit:not(:disabled):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 38px rgba(var(--color-navy-rgb), 0.3);
+  filter: saturate(1.05);
+}
+
+.property-form__submit:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+.property-form__submit:focus-visible {
+  outline: 3px solid rgba(var(--color-brand-blue-rgb), 0.28);
+  outline-offset: 4px;
+}
+
+.property-form__submit span {
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 0;
+  place-items: center;
+  transition: transform 240ms ease;
+}
+
+.property-form__submit span svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+  transform: translateX(1px);
+}
+
+.property-form__submit:hover span {
+  transform: translateX(2px);
+}
+
+.property-form__status {
+  min-height: 1.7em;
+  margin-top: 12px;
+  color: var(--color-blue);
+  font-weight: 700;
+  text-align: right;
+}
+
+/* =========================================================
+   Lemon ITOSHIMA
+   Lodging section with logo, feature badges, and three CTAs.
+   ========================================================= */
+.lemon {
+  position: relative;
+  background:
+    radial-gradient(circle at 78% 28%, rgba(245, 228, 181, 0.42), transparent 26%),
+    linear-gradient(180deg, #fff, var(--color-cream));
+}
+
+.lemon::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(780px, 82vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(185, 139, 57, 0.42), transparent);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.lemon__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  text-align: center;
+}
+
+.lemon__title {
+  margin: 0;
+  color: var(--color-navy);
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4.4vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.lemon__subtitle {
+  margin: 12px 0 0;
+  color: #2d3340;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2vw, 1.22rem);
+  font-weight: 600;
+}
+
+.lemon__logo {
+  width: min(320px, 68vw);
+  height: auto;
+  margin: 58px auto 28px;
+  object-fit: contain;
+}
+
+.lemon__text {
+  max-width: 680px;
+  margin: 0 auto;
+  color: #30343d;
+  font-family: var(--font-sans);
+  font-size: clamp(0.94rem, 1.5vw, 1.03rem);
+  font-weight: 500;
+  line-height: 2.08;
+}
+
+.lemon__text + .lemon__text {
+  margin-top: 16px;
+}
+
+.lemon__features {
+  display: flex;
+  max-width: 660px;
+  margin: 34px auto 28px;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lemon__features span {
+  display: inline-flex;
+  flex: 1 1 0;
+  min-width: 184px;
+  max-width: 214px;
+  padding: 11px 16px;
+  border: 1px solid rgba(var(--color-blue-rgb), 0.18);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(241, 248, 255, 0.88));
+  box-shadow: 0 10px 22px rgba(var(--color-navy-rgb), 0.05);
+  color: var(--color-navy);
+  font-size: 0.9rem;
+  font-weight: 700;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.45;
+}
+
+.lemon__features span::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-brand-blue);
+  content: "";
+  flex: 0 0 auto;
+  opacity: 0.76;
+}
+
+.lemon-contact {
+  position: relative;
+  margin: 34px auto 0;
+  padding: clamp(24px, 4vw, 34px);
+  border: 1px solid rgba(var(--color-blue-rgb), 0.14);
+  border-radius: 16px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(247, 251, 255, 0.94)),
+    radial-gradient(circle at 0% 100%, rgba(var(--color-brand-blue-rgb), 0.08), transparent 34%);
+  box-shadow: var(--shadow-soft);
+}
+
+.lemon-contact__title {
+  margin: 0;
+  color: var(--color-navy);
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.4vw, 1.56rem);
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.lemon-contact__text {
+  max-width: 560px;
+  margin: 10px auto 0;
+  color: #4b4d54;
+  font-size: 0.94rem;
+  line-height: 1.9;
+  text-wrap: balance;
+}
+
+.lemon-contact__actions {
+  display: flex;
+  margin-top: 28px;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.lemon-contact__terms {
+  margin: 16px 0 0;
+  font-size: 0.94rem;
+  text-align: center;
+}
+
+.lemon-terms-link {
+  color: var(--color-blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.lemon-contact__actions .lemon__button {
+  width: calc((100% - 28px) / 3);
+  display: inline-flex;
+  min-width: 0;
+  padding-inline: 16px;
+  gap: 10px;
+}
+
+.lemon__button {
+  display: inline-flex;
+  min-height: 56px;
+  padding: 14px 28px;
+  border: 1px solid rgba(var(--color-blue-rgb), 0.16);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 26px rgba(var(--color-navy-rgb), 0.09);
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  transition:
+    transform 240ms ease,
+    box-shadow 240ms ease,
+    border-color 240ms ease,
+    filter 240ms ease;
+}
+
+.lemon__button:hover {
+  transform: translateY(-3px);
+  border-color: rgba(var(--color-blue-rgb), 0.28);
+  box-shadow: 0 18px 34px rgba(var(--color-navy-rgb), 0.14);
+  filter: saturate(1.05);
+}
+
+.lemon__button--booking {
+  border-color: rgba(var(--color-blue-rgb), 0.3);
+  background: linear-gradient(135deg, var(--color-brand-blue) 0%, var(--color-blue) 58%, var(--color-navy) 100%);
+  box-shadow: 0 16px 30px rgba(var(--color-blue-rgb), 0.18);
+  color: #fff;
+}
+
+.lemon__button--booking:hover {
+  border-color: rgba(var(--color-blue-rgb), 0.42);
+  box-shadow: 0 20px 38px rgba(var(--color-blue-rgb), 0.24);
+}
+
+.lemon__button--line {
+  border-color: rgba(6, 199, 85, 0.24);
+  background: #fff;
+  box-shadow: 0 12px 24px rgba(6, 199, 85, 0.1);
+  color: #15572e;
+}
+
+.lemon__button--line:hover {
+  border-color: rgba(6, 199, 85, 0.58);
+  background: #fbfffd;
+  box-shadow: 0 18px 34px rgba(6, 199, 85, 0.16);
+}
+
+.lemon__button--instagram {
+  border-color: rgba(var(--color-blue-rgb), 0.14);
+  background: #fff;
+  box-shadow: 0 12px 24px rgba(var(--color-navy-rgb), 0.08);
+  color: #202735;
+}
+
+.lemon__button--instagram:hover {
+  border-color: rgba(193, 53, 132, 0.28);
+  box-shadow: 0 18px 34px rgba(var(--color-navy-rgb), 0.13);
+}
+
+.lemon__button-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.lemon__button-text {
+  min-width: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.lemon__button-spacer {
+  display: none;
+}
+
+.lemon__button svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.lemon__button-arrow {
+  display: grid;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  line-height: 0;
+  place-items: center;
+  transition: transform 240ms ease;
+}
+
+.lemon__button-arrow svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 3;
+  transform: translateX(1px);
+}
+
+.lemon__button:hover .lemon__button-arrow {
+  transform: translateX(2px);
+}
+
+/* =========================================================
+   Subpages
+   Company, access, and privacy page layouts.
+   ========================================================= */
+.subpage-main {
+  padding-top: var(--header-height);
+  background:
+    linear-gradient(180deg, rgba(var(--color-brand-blue-rgb), 0.08), rgba(255, 255, 255, 0) 340px),
+    #fff;
+}
+
+.subpage-hero {
+  padding-block: clamp(70px, 9vw, 108px) clamp(28px, 4vw, 46px);
+  background: linear-gradient(180deg, rgba(var(--color-brand-blue-rgb), 0.12), rgba(255, 255, 255, 0.94));
+}
+
+.subpage-hero__inner {
+  text-align: center;
+}
+
+.subpage-hero__title {
+  margin: 0;
+  color: var(--color-navy);
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.4vw, 3.2rem);
+  line-height: 1.45;
+}
+
+.subpage-hero__lead {
+  max-width: 720px;
+  margin: 18px auto 0;
+  color: #3f4956;
+  font-size: 1rem;
+  line-height: 2;
+}
+
+.subpage-section {
+  padding-block: clamp(56px, 8vw, 92px);
+}
+
+.subpage-hero + .subpage-section {
+  padding-top: clamp(24px, 3.5vw, 42px);
+}
+
+.subpage-section--policy {
+  padding-top: clamp(16px, 2.6vw, 30px);
+}
+
+.subpage-section--company-profile {
+  padding-bottom: clamp(38px, 5vw, 58px);
+}
+
+.subpage-section--access {
+  padding-top: clamp(30px, 4vw, 48px);
+}
+
+.subpage-section--access .section-heading {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
+.content-panel {
+  padding: clamp(26px, 5vw, 54px);
+  border: 1px solid rgba(var(--color-brand-blue-rgb), 0.16);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.company-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 44px;
+}
+
+.company-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  font-size: 0.96rem;
+}
+
+.company-table th,
+.company-table td {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: top;
+}
+
+.company-table th {
+  width: 180px;
+  color: var(--color-navy);
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.company-table tr:last-child th,
+.company-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.company-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  gap: 5px;
+}
+
+.company-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: baseline;
+}
+
+.company-list--business {
+  gap: 8px;
+}
+
+.company-list--business .company-list__item {
+  display: grid;
+  grid-template-columns: minmax(13rem, max-content) minmax(0, 1fr);
+  gap: 8px 14px;
+  align-items: start;
+}
+
+.company-list__name {
+  line-height: 1.7;
+}
+
+.company-list__licenses {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.company-list__note {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 1px solid #dde5ef;
+  border-radius: 999px;
+  background: #f6f8fb;
+  color: var(--color-muted);
+  font-size: 0.9em;
+  font-weight: 600;
+  line-height: 1.7;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+
+.access-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.access-card {
+  display: grid;
+  gap: 20px;
+  align-content: center;
+}
+
+.access-item {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.access-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #e6f3ff;
+  color: var(--color-blue);
+  place-items: center;
+}
+
+.access-icon svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+}
+
+.access-label {
+  margin: 0;
+  color: var(--color-navy);
+  font-weight: 700;
+}
+
+.access-text {
+  margin: 4px 0 0;
+  color: #3f4956;
+}
+
+.access-link {
+  text-decoration: none;
+}
+
+.map-embed {
+  overflow: hidden;
+  min-height: 360px;
+  border-radius: 12px;
+  background: var(--color-sky);
+}
+
+.map-embed iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border: 0;
+}
+
+.policy-content {
+  max-width: 900px;
+  margin-inline: auto;
+  padding: clamp(24px, 4vw, 42px) clamp(22px, 4.4vw, 48px);
+}
+
+.policy-content p {
+  margin: 0;
+  color: #30343d;
+  line-height: 2.12;
+}
+
+.policy-content p + p {
+  margin-top: 18px;
+}
+
+.policy-content h2 {
+  margin: 34px 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(var(--color-brand-blue-rgb), 0.18);
+  color: var(--color-navy);
+  font-family: var(--font-serif);
+  font-size: clamp(1.16rem, 2vw, 1.36rem);
+  line-height: 1.6;
+}
+
+.policy-content h2:first-of-type {
+  margin-top: 26px;
+}
+
+.lemon-terms .policy-content h2 {
+  line-break: strict;
+  padding-inline-end: 0.5em;
+}
+
+/* =========================================================
+   Footer
+   Company information, map link, phone link, and legal links.
+   ========================================================= */
+.site-footer {
+  background: #fff;
+}
+
+.site-footer__top {
+  background: var(--color-brand-blue);
+  color: #fff;
+}
+
+.site-footer__inner {
+  display: flex;
+  min-height: 210px;
+  padding-block: 54px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.site-footer__brand {
+  display: grid;
+  gap: 16px;
+}
+
+.brand--footer .brand__logo {
+  width: min(348px, 76vw);
+}
+
+.site-footer__license {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  letter-spacing: 0.04em;
+}
+
+.site-footer__info {
+  display: grid;
+  gap: 22px;
+  justify-items: end;
+}
+
+.site-footer__address {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  font-style: normal;
+  text-align: right;
+}
+
+.site-footer__map-link {
+  display: inline-flex;
+  color: #fff;
+  justify-content: flex-end;
+  transition: color 200ms ease;
+}
+
+.site-footer__map-link:hover {
+  color: var(--color-gold-light);
+}
+
+.site-footer__phone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  color: #fff;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+}
+
+.footer-links a {
+  position: relative;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.footer-links a::after {
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  content: "";
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.footer-links a:hover::after,
+.footer-links a[aria-current="page"]::after {
+  opacity: 1;
+}
+
+.site-footer__bottom {
+  background: #fff;
+}
+
+.site-footer__bottom-inner {
+  padding-block: 24px;
+  text-align: center;
+}
+
+.site-footer__copy {
+  margin: 0;
+  color: #525c6d;
+  font-size: 0.88rem;
+}
+
+/* =========================================================
+   Animation
+   IntersectionObserver adds .is-visible on scroll.
+   ========================================================= */
+.fade-up {
+  opacity: 1;
+  transform: none;
+}
+
+.js-enabled .fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 720ms ease,
+    transform 720ms ease;
+}
+
+.js-enabled .fade-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   メディアクエリ
+   共通・PC → TB（タブレット） → SP（スマートフォン）
+   ========================================================= */
+
+/* 共通のモーション設定 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .fade-up,
+  .js-enabled .fade-up {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* PCとタブレット共通。見出しは写真の中央の仕切りより左に置く。 */
+@media (min-width: 768px) {
+  .hero {
+    min-height: 0;
+    margin-top: calc(var(--header-height) + var(--mobile-phone-height, 0px));
+    aspect-ratio: 1672 / 941;
+  }
+
+  .hero__inner {
+    --hero-copy-inset: max(32px, calc((100% - 1160px) / 2));
+    width: calc(50% - var(--hero-copy-inset) - 32px);
+    margin-inline: var(--hero-copy-inset) 0;
+    padding-block: 54px 40px;
+  }
+
+  .hero__title {
+    font-size: 3rem;
+    letter-spacing: 0;
+    line-height: 1.45;
+  }
+
+  .hero__lead {
+    font-size: 1.125rem;
+    letter-spacing: 0;
+  }
+}
+
+/* PC専用の改行 */
+@media (min-width: 1200px) {
+  br.pc-br {
+    display: inline;
+  }
+}
+
+/* 大きなPC画面の見出し */
+@media (min-width: 1440px) {
+  .hero__title {
+    font-size: 3.5rem;
+  }
+}
+
+/* =========================================================
+   TB / タブレット（768px以上、1200px未満）
+   ========================================================= */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  br.tb-br {
+    display: inline;
+  }
+
+  /* 本文の幅と余白 */
+  :root {
+    --tablet-gutter: clamp(1.5rem, 3.125vw, 2.5rem);
+    --section-space: clamp(4rem, 7.5vw, 5.625rem);
+  }
+
+  /* ヘッダーの横並びに必要な余白を確保（769px〜1120px） */
+  @media (min-width: 769px) and (max-width: 1120px) {
+    .site-header__inner {
+      width: calc(100% - 40px);
+      gap: 16px;
+    }
+
+    .site-header__inner .brand__logo {
+      width: min(300px, 27vw);
+    }
+
+    .site-nav__list {
+      gap: clamp(20px, 2.5vw, 28px);
+    }
+  }
+
+  /* 横長のFV：幅に合わせて見出しを調整 */
+  @media (min-width: 961px) and (max-width: 1199px) {
+    .hero__title {
+      font-size: 2.5rem;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .hero__inner {
+      padding-top: 32px;
+    }
+
+    .hero__title {
+      font-size: 2rem;
+    }
+
+    .hero__lead {
+      font-size: 1rem;
+    }
+  }
+
+  /* 縦向きのFV */
+  @media (orientation: portrait) {
+    .hero {
+      min-height: clamp(36.25rem, 75vw, 44rem);
+      aspect-ratio: auto;
+    }
+
+    /* 1枚のFV画像から海と街を別々に切り出す。 */
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      inset-block: 0;
+      background-image: inherit;
+      background-repeat: no-repeat;
+      background-size: auto 100%;
+      content: "";
+    }
+
+    .hero::before {
+      inset-inline-start: 0;
+      width: 50%;
+      background-position: left center;
+    }
+
+    /* 中央の仕切りから福岡側を表示し、ドーム横のヒルトンまで入れる。 */
+    .hero::after {
+      inset-inline: 0;
+      background-position: center;
+      clip-path: inset(0 0 0 50%);
+    }
+
+    .hero__overlay {
+      z-index: 1;
+    }
+
+    .hero__inner {
+      --hero-copy-inset: var(--tablet-gutter);
+      z-index: 2;
+      width: calc(50% - 2 * var(--hero-copy-inset));
+      padding-block: clamp(2.5rem, 6vw, 4rem) 2rem;
+    }
+
+    .hero__title {
+      font-size: clamp(2rem, 4.25vw, 2.5rem);
+      line-height: 1.4;
+    }
+
+    .hero__lead {
+      margin-top: 1.25rem;
+      font-size: 1rem;
+      line-height: 1.9;
+    }
+  }
+
+  .section-inner {
+    width: min(calc(100% - 2 * var(--tablet-gutter)), var(--max-width));
+  }
+
+  .section-heading__title,
+  .lemon__title {
+    font-size: clamp(1.875rem, 3.5vw, 2.5rem);
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+
+  /* サービス紹介 */
+  .service__decorations {
+    --owl-visible-height: clamp(3rem, 6vw, 4.5rem);
+    position: relative;
+    inset: auto;
+    display: flex;
+    max-width: 36rem;
+    margin: 1rem auto 0;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .service__owl {
+    position: static;
+  }
+
+  .service__grid {
+    margin-top: 1.25rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .service-card {
+    min-height: auto;
+    padding: clamp(1.375rem, 3vw, 1.875rem);
+  }
+
+  .service-card__title {
+    font-size: 1.2rem;
+  }
+
+  .service-card__lead {
+    font-size: 1rem;
+  }
+
+  /* 狭いタブレットでは、本文中の指定された区切りで改行。 */
+  @media (max-width: 959.98px) {
+    .service-card__lead .sp-only:not(:where(.pc-br, .tb-br, .sp-br)) {
+      display: block;
+    }
+  }
+
+  /* 不動産のお問い合わせ */
+  .property-contact {
+    margin-top: clamp(2rem, 4.5vw, 3rem);
+    padding: clamp(1.5rem, 3.75vw, 2.5rem);
+  }
+
+  .property-contact__title {
+    font-size: clamp(1.5rem, 2.6vw, 1.8rem);
+  }
+
+  .property-form__grid {
+    gap: clamp(1rem, 2vw, 1.25rem);
+  }
+
+  .property-form__label {
+    font-size: 1rem;
+  }
+
+  .property-form__footer {
+    gap: 1rem;
+  }
+
+  .property-form__submit {
+    min-width: 12.5rem;
+  }
+
+  /* 檸檬糸島 */
+  .lemon__logo {
+    width: clamp(15rem, 27vw, 18rem);
+    margin-top: 2.5rem;
+  }
+
+  .lemon__text {
+    font-size: 1rem;
+  }
+
+  .lemon-contact__text {
+    font-size: 1rem;
+  }
+
+  .lemon-contact__actions .lemon__button {
+    padding-inline: clamp(0.5rem, 1.4vw, 1rem);
+    gap: 0.5rem;
+  }
+
+  .lemon__button-text {
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  /* 会社概要とアクセス */
+  .company-table {
+    font-size: 1rem;
+  }
+
+  .company-table th {
+    width: clamp(8.5rem, 15vw, 11.25rem);
+  }
+
+  .company-list--business .company-list__item {
+    grid-template-columns: minmax(10rem, max-content) minmax(0, 1fr);
+  }
+
+  .access-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* フッター */
+  .site-footer__inner {
+    padding-block: clamp(2rem, 4.5vw, 3.375rem);
+    gap: clamp(1.5rem, 3.5vw, 2.5rem);
+  }
+
+  .brand--footer .brand__logo {
+    width: clamp(15rem, 30vw, 21.75rem);
+  }
+}
+
+/* =========================================================
+   SP / スマートフォン
+   ========================================================= */
+
+/* ヘッダーは幅768pxでもコンパクト表示にする。 */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 70px;
+    --mobile-phone-height: 48px;
+  }
+
+  html {
+    scroll-padding-top: calc(var(--header-height) + 70px);
+  }
+
+  .site-header__inner {
+    width: calc(100% - 28px);
+    max-width: 1180px;
+    min-height: 70px;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+
+  .brand__logo {
+    width: 246px;
+    max-width: calc(100vw - 100px);
+  }
+
+  .site-nav--desktop,
+  .header-contact--desktop {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 58px;
+    height: 54px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    flex: 0 0 auto;
+    align-items: center;
+  }
+
+  .menu-toggle__lines {
+    position: relative;
+    display: flex;
+    width: 34px;
+    height: 24px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .menu-toggle__line {
+    display: block;
+    width: 34px;
+    height: 3px;
+    border-radius: 999px;
+    background: currentColor;
+    transition:
+      transform 220ms ease,
+      opacity 220ms ease;
+  }
+
+  .menu-toggle__label {
+    color: currentColor;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1;
+  }
+
+  .site-header.is-menu-open .menu-toggle__line:nth-child(1) {
+    transform: translateY(9px) rotate(42deg);
+  }
+
+  .site-header.is-menu-open .menu-toggle__line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .site-header.is-menu-open .menu-toggle__line:nth-child(3) {
+    transform: translateY(-9px) rotate(-42deg);
+  }
+
+  .site-header.is-menu-open .menu-toggle__label {
+    font-size: 0;
+  }
+
+  .site-header.is-menu-open .menu-toggle__label::after {
+    content: "CLOSE";
+    font-size: 0.72rem;
+  }
+
+  .mobile-phone-bar {
+    display: flex;
+    min-height: var(--mobile-phone-height);
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    background: #087fdf;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .mobile-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: grid;
+    max-height: calc(100vh - var(--header-height) - var(--mobile-phone-height));
+    max-height: calc(100dvh - var(--header-height) - var(--mobile-phone-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px 18px 26px;
+    background: linear-gradient(180deg, var(--color-brand-blue) 0%, #0d82e9 100%);
+    box-shadow: 0 18px 30px rgba(var(--color-navy-rgb), 0.18);
+    gap: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    visibility: hidden;
+    transition:
+      opacity 220ms ease,
+      transform 220ms ease,
+      visibility 220ms ease;
+  }
+
+  .site-header.is-menu-open .mobile-menu {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    visibility: visible;
+  }
+
+  .mobile-menu__link {
+    display: flex;
+    min-height: 54px;
+    padding: 13px 16px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .mobile-menu__link[aria-current="page"] {
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  }
+
+  .mobile-menu__link--contact,
+  .mobile-menu__link--contact[aria-current="page"] {
+    background: #fff;
+    color: var(--color-brand-blue);
+    box-shadow: 0 12px 24px rgba(var(--color-navy-rgb), 0.16);
+  }
+}
+
+/* FVと本文（768px未満） */
+@media (max-width: 767.98px) {
+  br.sp-br {
+    display: inline;
+  }
+
+  :root {
+    --section-space: clamp(64px, 18vw, 92px);
+  }
+
+  .hero {
+    min-height: 0;
+    margin-top: calc(var(--header-height) + var(--mobile-phone-height));
+    aspect-ratio: 914 / 1624;
+    background-image: url("./assets/FV_sp_itoshima.jpg");
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+  }
+
+  .hero__slides {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .hero__slide {
+    position: absolute;
+    inset: 0;
+    background-position: center top;
+    background-size: cover;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+  }
+
+  .hero__slide[data-slide="itoshima"] {
+    background-image: url("./assets/FV_sp_itoshima.jpg");
+  }
+
+  .hero__slide[data-slide="fukuoka"] {
+    background-image: url("./assets/FV_sp_fukuoka.jpg");
+  }
+
+  .hero__slide.is-active {
+    opacity: 1;
+  }
+
+  .hero__controls:not([hidden]) {
+    display: flex;
+    position: absolute;
+    z-index: 2;
+    bottom: 16px;
+    right: 16px;
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 4px;
+  }
+
+  .hero__controls button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    font-size: 18px;
+  }
+
+  .hero__controls button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+  }
+
+  .hero__dot span {
+    width: 9px;
+    height: 9px;
+    border: 1px solid #fff;
+    border-radius: 50%;
+  }
+
+  .hero__dot[aria-pressed="true"] span {
+    background: #fff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__slide {
+      transition: none;
+    }
+  }
+
+  .hero__overlay {
+    background:
+      linear-gradient(180deg, rgba(4, 24, 65, 0.42) 0%, rgba(4, 24, 65, 0.18) 34%, rgba(4, 24, 65, 0.06) 62%),
+      linear-gradient(
+        90deg,
+        rgba(4, 24, 65, 0.34) 0%,
+        rgba(4, 24, 65, 0.16) 58%,
+        rgba(4, 24, 65, 0.04) 100%
+      ),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.01), rgba(0, 0, 0, 0.12));
+  }
+
+  .hero__inner {
+    width: min(calc(100% - 34px), 1160px);
+    padding-block: calc(82px - var(--mobile-phone-height)) 92px;
+  }
+
+  .hero__title {
+    font-size: 2.12rem;
+    line-height: 1.46;
+  }
+
+  .hero__lead {
+    max-width: 350px;
+    margin-top: 18px;
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  .section-inner {
+    width: min(calc(100% - 32px), var(--max-width));
+  }
+
+  .sp-only {
+    display: block;
+  }
+
+  .section-heading {
+    max-width: 340px;
+  }
+
+  .section-heading__title {
+    font-size: clamp(1.6rem, 8.5vw, 1.86rem);
+    line-height: 1.46;
+  }
+
+  .section-heading__text {
+    margin-top: 14px;
+    font-size: 1rem;
+    line-height: 1.9;
+    text-align: center;
+  }
+
+  /* 画面幅別のクラスを付けた改行は、専用ルールに従う。 */
+  .section-heading__text br:not(:where(.pc-br, .tb-br, .sp-br)),
+  .lemon__text br:not(:where(.pc-br, .tb-br, .sp-br)) {
+    display: none;
+  }
+
+  .service__grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .service__decorations {
+    position: relative;
+    display: flex;
+    width: min(100%, 340px);
+    margin: 18px auto 12px;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .service__owl {
+    position: static;
+    height: auto;
+    opacity: 0.9;
+  }
+
+  .service__owl--document {
+    order: 1;
+    width: auto;
+    height: calc(68px * 256 / 222);
+    margin-bottom: calc(-68px * 10 / 222);
+  }
+
+  .service__owl--search {
+    order: 2;
+    width: auto;
+    height: calc(68px * 256 / 245);
+    margin-bottom: calc(-68px * 3 / 245);
+  }
+
+  .service-card {
+    min-height: auto;
+    padding: 28px 20px 26px;
+    border-radius: 14px;
+  }
+
+  .service-card__icon {
+    width: 68px;
+    height: 68px;
+    margin-bottom: 16px;
+  }
+
+  .service-card__icon-img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .service-card__title {
+    font-size: 1.24rem;
+    line-height: 1.48;
+  }
+
+  .service-card__lead {
+    margin-top: 8px;
+    font-size: 1.04rem;
+    line-height: 1.68;
+  }
+
+  .service-card__text {
+    margin-top: 10px;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .property-contact {
+    margin-top: 30px;
+    padding: 28px 18px 26px;
+    border-radius: 14px;
+  }
+
+  .property-contact::before,
+  .property-contact::after {
+    left: 0;
+    right: 0;
+    bottom: auto;
+    width: 100%;
+    height: 4px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .property-contact::after {
+    top: auto;
+    bottom: 0;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .property-contact__intro {
+    margin-bottom: 22px;
+  }
+
+  .property-contact__title {
+    font-size: 1.54rem;
+    line-height: 1.46;
+  }
+
+  .property-contact__text {
+    margin-top: 10px;
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  .property-form__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .property-form__label {
+    font-size: 1rem;
+  }
+
+  .property-form__label em {
+    font-size: 0.8rem;
+  }
+
+  .property-form input,
+  .property-form select,
+  .property-form textarea {
+    min-height: 54px;
+    padding: 14px;
+  }
+
+  .property-form__footer {
+    margin-top: 22px;
+    padding: 16px;
+    border-radius: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    text-align: left;
+  }
+
+  .property-form__submit {
+    width: 100%;
+    min-height: 58px;
+    min-width: 0;
+    padding-inline: 22px;
+    font-size: 1.1rem;
+  }
+
+  .property-form__status {
+    text-align: center;
+  }
+
+  .property-form__status,
+  .contact-result__message {
+    white-space: pre-line;
+  }
+
+  .lemon__title {
+    font-size: 1.88rem;
+    line-height: 1.46;
+  }
+
+  .lemon__subtitle {
+    margin-top: 10px;
+    font-size: 1.03rem;
+    line-height: 1.8;
+  }
+
+  .lemon__logo {
+    width: min(220px, 62vw);
+    margin-top: 36px;
+    margin-bottom: 22px;
+  }
+
+  .lemon__text {
+    font-size: 1rem;
+    line-height: 1.9;
+    text-align: left;
+  }
+
+  .lemon__features {
+    margin-top: 26px;
+    gap: 8px;
+  }
+
+  .lemon__features span {
+    display: inline-grid;
+    flex: none;
+    width: 100%;
+    min-height: 44px;
+    min-width: 0;
+    max-width: none;
+    grid-template-columns: 7px minmax(0, 11em);
+    justify-content: center;
+    justify-items: start;
+    gap: 10px;
+    font-size: 1rem;
+    text-align: left;
+  }
+
+  .lemon-contact {
+    margin-top: 28px;
+    margin-bottom: 28px;
+    overflow: visible;
+    padding: 24px 16px 26px;
+    border-radius: 14px;
+  }
+
+  .lemon-contact__title {
+    font-size: 1.48rem;
+    line-height: 1.48;
+  }
+
+  .lemon-contact__text {
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  .lemon-contact__actions {
+    margin-top: 22px;
+    gap: 10px;
+  }
+
+  .lemon-contact__actions .lemon__button,
+  .lemon__button {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 34px minmax(0, 1fr) 34px;
+    min-height: 60px;
+    padding-inline: 16px;
+    font-size: 1.12rem;
+  }
+
+  .lemon__button-icon,
+  .lemon__button-arrow,
+  .lemon__button-spacer {
+    justify-self: center;
+  }
+
+  .lemon__button-spacer {
+    display: block;
+    width: 28px;
+    height: 28px;
+  }
+
+  .subpage-main {
+    padding-top: calc(70px + 48px);
+  }
+
+  .subpage-hero {
+    padding-block: 42px 26px;
+  }
+
+  .subpage-hero__title {
+    font-size: clamp(1.65rem, 8.5vw, 2.18rem);
+    line-height: 1.46;
+  }
+
+  .subpage-hero__lead {
+    margin-top: 14px;
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  .subpage-section {
+    padding-block: 38px 46px;
+  }
+
+  .subpage-section--company-profile {
+    padding-bottom: 34px;
+  }
+
+  .subpage-section--access {
+    padding-top: 34px;
+  }
+
+  .subpage-section--access .section-heading {
+    margin-bottom: 22px;
+  }
+
+  .content-panel {
+    padding: 24px 18px;
+    border-radius: 14px;
+  }
+
+  .company-layout {
+    gap: 32px;
+  }
+
+  .company-table,
+  .company-table tbody,
+  .company-table tr,
+  .company-table th,
+  .company-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .company-table th {
+    padding: 18px 0 7px;
+    border-bottom: 0;
+    color: var(--color-blue);
+    font-size: 1rem;
+  }
+
+  .company-table td {
+    padding: 0 0 18px;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .company-list__note {
+    width: fit-content;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 0.94em;
+    line-height: 1.6;
+  }
+
+  .company-list--business {
+    gap: 10px;
+  }
+
+  .company-list--business .company-list__item {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .company-list__licenses {
+    gap: 6px;
+  }
+
+  .access-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .access-card {
+    gap: 18px;
+  }
+
+  .access-item {
+    grid-template-columns: 42px 1fr;
+    gap: 12px;
+  }
+
+  .access-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .access-label {
+    font-size: 1rem;
+  }
+
+  .access-text {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .access-link {
+    color: var(--color-blue);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .map-embed,
+  .map-embed iframe {
+    min-height: 300px;
+  }
+
+  .policy-content {
+    padding: 22px 18px 26px;
+    font-size: 1rem;
+  }
+
+  .policy-content p {
+    line-height: 2;
+  }
+
+  /* 規約名と直前の語句を、スマートフォンでも続けて読めるようにする。 */
+  .lemon-terms__reference {
+    font-feature-settings: "palt";
+  }
+
+  .policy-content h2 {
+    margin: 34px 0 12px;
+    padding-bottom: 9px;
+    font-size: 1.18rem;
+  }
+
+  .policy-content h2:first-of-type {
+    margin-top: 24px;
+  }
+
+  .site-footer__inner {
+    min-height: 0;
+    padding-block: 42px 38px;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .site-footer__brand,
+  .site-footer__info {
+    width: 100%;
+    justify-items: center;
+  }
+
+  .site-footer__brand {
+    gap: 14px;
+  }
+
+  .site-footer__info {
+    gap: 18px;
+  }
+
+  .site-footer__license,
+  .site-footer__address {
+    text-align: center;
+  }
+
+  .site-footer__license {
+    font-size: 0.94rem;
+  }
+
+  .brand--footer .brand__logo {
+    width: min(286px, 78vw);
+  }
+
+  .site-footer__address {
+    width: 100%;
+    gap: 18px;
+  }
+
+  .site-footer__map-link {
+    display: flex;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    align-items: center;
+    justify-content: center;
+    line-height: 1.65;
+  }
+
+  .site-footer__phone {
+    width: 100%;
+    max-width: 320px;
+    min-height: 58px;
+    margin-inline: auto;
+    border-radius: 999px;
+    background: rgba(var(--color-navy-rgb), 0.18);
+    box-shadow: 0 12px 24px rgba(var(--color-navy-rgb), 0.16);
+    justify-content: center;
+    font-size: 1.58rem;
+  }
+
+  .footer-links--footer {
+    width: 100%;
+    flex-flow: column nowrap;
+    gap: 0;
+    text-align: center;
+  }
+
+  .footer-links--footer a {
+    display: grid;
+    min-height: 44px;
+    place-items: center;
+  }
+
+  .footer-links--footer a::after {
+    content: none;
+  }
+
+  .footer-links--footer a:hover,
+  .footer-links--footer a[aria-current="page"] {
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+
+  .site-footer__bottom-inner {
+    padding-block: 20px;
+  }
+
+  .site-footer__copy {
+    font-size: 0.84rem;
+    line-height: 1.7;
+  }
+
+  /* 幅430px以下の調整 */
+  @media (max-width: 430px) {
+    .brand__logo {
+      width: 230px;
+      max-width: calc(100vw - 100px);
+    }
+
+    .hero__inner {
+      padding-top: calc(96px - var(--mobile-phone-height));
+    }
+
+    .property-contact__text span,
+    .lemon-contact__text span {
+      display: inline;
+    }
+
+    .lemon-contact__text span {
+      display: block;
+    }
+
+    .property-form input,
+    .property-form select,
+    .property-form textarea {
+      font-size: 16px;
+    }
+  }
+
+  /* 幅360px以下のFV */
+  @media (max-width: 360px) {
+    .hero .hero__inner {
+      padding-top: calc(76px - var(--mobile-phone-height));
+    }
+
+    .hero__title {
+      font-size: 1.85rem;
+    }
+
+    .hero__lead br:not(:where(.pc-br, .tb-br, .sp-br)) {
+      display: none;
+    }
+  }
+}
